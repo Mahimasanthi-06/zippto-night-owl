@@ -1,0 +1,63 @@
+Q1 316981
+Q2
+ city_norm
+bengaluru    32123771.74
+mumbai       29164027.49
+gurugram     17017372.66
+hyderabad    16815852.52
+dtype: float64
+Q3 16.890390615106547
+Q4 (np.float64(475.07597246361996), np.float64(575.3007707278558))
+Q5 (np.float64(80.31216985311659), np.float64(66.58401612378188))
+Q6 (np.float64(-21.521774515216574), np.float64(97.17427785265578), 896, np.float64(2060800.0))
+Q7
+ city_norm
+hyderabad   -52.143089
+gurugram    -50.654696
+mumbai       -9.408401
+bengaluru    -1.769188
+dtype: float64
+Q8 85.71587867975022
+Q9 (np.float64(2.718752410706824), np.float64(1.8103980846462955))
+Q10 3702 Q11 102224
+EXP
+                   assigned_users  night_orders  ...  converting_users  conversion
+experiment_group                                ...                              
+control                    20902         13589  ...              4426    0.211750
+free_delivery              21098         15754  ...              4542    0.215281
+
+[2 rows x 5 columns]
+LIFT 14.854997818945147
+checks raw 340249 post dedup 336547 test removed 900 refund rows linked 10005 launch orders 173726 night 29343 day 144383 last date 2026-11-22 23:59:33
+welch TtestResult(statistic=np.float64(6.391413745619907), pvalue=np.float64(1.6609750493178342e-10), df=np.float64(41543.08308187059))
+bootstrap diff CI [0.0672652  0.12636611] lift CI [10.07732208 19.87599121] conv pp diff 0.3530997532200236 conv CI [-0.41551556  1.10572821]
+weekly
+ experiment_group  control  free_delivery  treat_per_user  control_per_user  lift_pct
+week                                                                                
+1                   10600          11354          0.5382            0.5071    6.1181
+2                   10698          11211          0.5314            0.5118    3.8217
+3                   10806          11162          0.5291            0.5170    2.3349
+4                   10617          11040          0.5233            0.5079    3.0182
+5                   10458          10964          0.5197            0.5003    3.8645
+6                   10736          11058          0.5241            0.5136    2.0424
+7                   10475          11073          0.5248            0.5011    4.7268
+8                   10711          10763          0.5101            0.5124   -0.4480
+M4 order metrics
+                   night_orders         AOV  CM_per_order
+experiment_group                                        
+control                  13589  474.542722     -8.314923
+free_delivery            15754  475.535941    -32.913669
+gmv welch TtestResult(statistic=np.float64(0.37564861664241694), pvalue=np.float64(0.7071809123366546), df=np.float64(28767.27075760686)) means 475.5359407134696 474.54272205460296
+order_cm welch TtestResult(statistic=np.float64(-37.38554795609741), pvalue=np.float64(9.307166993743072e-299), df=np.float64(28811.873794958054)) means -32.9136692257006 -8.314922703533204
+Weekly trend
+ experiment_group  control  free_delivery  treat_per_user  control_per_user  lift_pct
+week                                                                                
+1                   10600          11354          0.5382            0.5071    6.1181
+2                   10698          11211          0.5314            0.5118    3.8217
+3                   10806          11162          0.5291            0.5170    2.3349
+4                   10617          11040          0.5233            0.5079    3.0182
+5                   10458          10964          0.5197            0.5003    3.8645
+6                   10736          11058          0.5241            0.5136    2.0424
+7                   10475          11073          0.5248            0.5011    4.7268
+8                   10711          10763          0.5101            0.5124   -0.4480
+Submission outputs saved to /mnt/data/zippto_submission/outputs

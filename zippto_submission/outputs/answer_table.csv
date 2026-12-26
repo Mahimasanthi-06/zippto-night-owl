@@ -1,0 +1,13 @@
+question,metric,answer,query
+1,Delivered orders after cleaning (all 16 weeks),"316,981",COUNT(*) FROM cleaned_delivered;
+2,Net GMV by city since launch (ranked),"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","SELECT city, SUM(delivered_gmv) - SUM(linked_refund_gmv) AS net_gmv FROM delivered_since_launch LEFT JOIN refunds_linked USING(order_id) GROUP BY city ORDER BY net_gmv DESC;"
+3,Night orders share since launch,16.89%,SELECT 100.0 * SUM(CASE WHEN hour_ist BETWEEN 0 AND 3 THEN 1 ELSE 0 END) / COUNT(*) FROM delivered_since_launch;
+4,Average GMV: night vs day,Night ₹475.08; Day ₹575.30,"SELECT night_flag, AVG(gmv) AS avg_gmv FROM delivered_since_launch GROUP BY night_flag;"
+5,On-time delivery: night vs day,Night 80.31%; Day 66.58%,"SELECT night_flag, 100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1.0 ELSE 0.0 END) FROM delivered_since_launch GROUP BY night_flag;"
+6,Contribution margin per order: night vs day,"Night ₹-21.52; Day ₹97.17. Night store cost included: ₹2,060,800 across 896 store-nights.",SELECT (SUM(net_revenue - rider_cost - packaging_cost) - SUM(all_night_store_night_costs)) / COUNT(*) FROM night_orders; -- Day: AVG(net_revenue - rider_cost - packaging_cost). Store-night calendar includes zero-order nights.
+7,City with most negative night contribution margin per order,Hyderabad: ₹-52.14/night order,"SELECT city, (SUM(base_contribution) - SUM(city_store_night_cost)) / COUNT(*) AS cm_per_night_order FROM night_orders_with_city_store_night_cost GROUP BY city ORDER BY cm_per_night_order ASC LIMIT 1;"
+8,Night repeat rate,85.72%,"SELECT 100.0 * SUM(CASE WHEN night_order_count >= 2 THEN 1 ELSE 0 END) / COUNT(*) FROM (SELECT customer_id, COUNT(*) AS night_order_count FROM night_orders GROUP BY customer_id) t;"
+9,Refunded GMV as % of GMV: night vs day,Night 2.72%; Day 1.81%,"SELECT night_flag, 100.0 * SUM(refund_gmv) / SUM(gmv) AS refund_rate FROM delivered_since_launch LEFT JOIN linked_refunds USING(order_id) GROUP BY night_flag;"
+10,Duplicate order rows removed,"3,702 rows removed by duplicate order_id (including alternate app/legacy representations); 1,133 were exact row duplicates.",SELECT COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_order_rows FROM raw_orders;
+11,Raw rows stamped in UTC,"102,224",SELECT COUNT(*) FROM raw_orders WHERE source_system = 'legacy_pos' AND created_at LIKE '%Z';
+12,Experiment night orders per assigned user and lift,"Free delivery: 0.7467 (15,754/21,098); Control: 0.6501 (13,589/20,902); Lift 14.85%.","SELECT experiment_group, SUM(night_orders) * 1.0 / COUNT(DISTINCT customer_id) AS night_orders_per_assigned_user FROM experiment_assignment LEFT JOIN night_orders USING(customer_id) GROUP BY experiment_group;"
